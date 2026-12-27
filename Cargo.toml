@@ -1,0 +1,37 @@
+[package]
+name = "splash-task-manager"
+version = "0.1.0"
+edition = "2021"
+description = "SplashOS Task Manager: what runs, what it uses, and ending it"
+license = "GPL-3.0-or-later"
+repository = "https://github.com/MVDW-SplashOS/SplashTaskManager"
+
+[lib]
+name = "splash_task_manager"
+path = "src/lib.rs"
+
+[[bin]]
+name = "splash-task-manager"
+path = "src/main.rs"
+
+# as root, through pkexec: without GTK
+[[bin]]
+name = "splash-task-manager-helper"
+path = "src/helper.rs"
+
+# GTK must own the main thread: the GUI tests bring their own main()
+[[test]]
+name = "gui"
+path = "tests/gui.rs"
+harness = false
+
+[dependencies]
+gtk = { package = "gtk4", version = "0.9", features = ["v4_12"] }
+adw = { package = "libadwaita", version = "0.7", features = ["v1_5"] }
+glib = { version = "0.20", features = ["v2_72"] }
+libc = "0.2"
+splash-ui = { git = "https://github.com/MVDW-SplashOS/SplashKit" }
+
+[profile.release]
+lto = true
+strip = true

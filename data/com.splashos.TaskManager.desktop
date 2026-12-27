@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Task Manager
+Comment=See what runs and what it uses, and end what hangs
+Exec=splash-task-manager
+Icon=com.splashos.TaskManager
+Terminal=false
+Categories=GTK;System;Monitor;
+Keywords=process;kill;end;force quit;cpu;processor;memory;ram;gpu;network;disk;performance;system monitor;activity;taakbeheer;
+StartupNotify=true

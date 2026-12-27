@@ -1,0 +1,25 @@
+.tasks { background: none; }
+.tasks > listview > row { border-radius: 8px; }
+.tasks > listview > row > cell:last-child { padding-right: 18px; }
+.tasks > header > button:last-child { padding-right: 18px; }
+/* (only symbols have a color of ours) */
+.tasks image { color: alpha(currentColor, .45); }
+.tasks label.idle { opacity: .4; }
+.tasks label.active { font-weight: 600; }
+.tasks label.busy { font-weight: 800; color: @warning_color; }
+
+.part { padding: 14px 16px; }
+.part .value { font-size: 1.35em; font-weight: 700; }
+.plot { border-radius: 9px; background: alpha(currentColor, .05); }
+.plot .top { margin: 3px 7px; }
+.cores levelbar trough { border-radius: 3px; padding: 0; min-width: 2px; }
+.cores levelbar block { border-radius: 3px; min-width: 2px; min-height: 1px; }
+.cores levelbar block.filled { background: #3584e4; }
+
+/* one color for each part of the computer, on light and dark */
+.graph.cpu { color: #3584e4; }
+.graph.memory { color: #9f5bd0; }
+.graph.gpu { color: #2fa8a0; }
+.graph.net { color: #e8741e; }
+.graph.disk { color: #2fa860; }
+.command { padding: 12px; }
