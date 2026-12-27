@@ -83,7 +83,7 @@ pub fn activate(app: &adw::Application) -> Rc<Window> {
 }
 
 /// The installed apps. The main thread reads them: GIO keeps them there.
-fn installed() -> Arc<Catalog> {
+pub(crate) fn installed() -> Arc<Catalog> {
     let all = gio::AppInfo::all().into_iter().filter_map(|a| {
         Some(Entry {
             id: a.id()?.into(),

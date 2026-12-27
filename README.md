@@ -12,6 +12,10 @@ it from anywhere.
 - **Performance**: the last minute of the processor and each core, memory,
   graphics, networks and disks.
 
+- **Widget**: right-click the desktop, Add Widget. Small has the processor and
+  memory, medium also the busiest apps, large also the network, the disks and
+  what the apps have in memory. A press opens Task Manager.
+
 Details (double click, or `Alt+Enter`) shows the processes of an app, and the
 command, user and start of a process. `Delete` ends what is chosen,
 `Shift+Delete` forces it.
@@ -54,6 +58,17 @@ cannot be ended; for the desktop it warns that you will be logged out.
 | `src/table.rs` | the lists |
 | `src/performance.rs`, `src/graph.rs` | the graphs |
 | `src/gui.rs` | the window |
+| `src/widget.rs`, `data/live/main.rhai` | the widget on the desktop |
+
+## The widget
+
+SplashShell runs `data/live/main.rhai`, which only shows frames that
+`splash-task-manager --widget-service` draws. D-Bus starts that when a widget
+comes into view, and it ends when nobody asked for a frame for 30 seconds: a
+window that covers the desktop, or no widget any more. It looks every two
+seconds, without GTK's window system: half a percent of a core and 8 MB. The
+apps are ordered by what they used over the last few looks, so that they do not
+change places all the time.
 
 ## Building
 

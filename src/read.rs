@@ -157,6 +157,17 @@ impl Reader {
         self.read_after(seconds, graphics)
     }
 
+    /// For the widget: without graphics, and without the processes when nobody sees them.
+    pub fn read_some(&mut self, processes: bool) -> Snapshot {
+        if processes {
+            return self.read(false);
+        }
+        let seconds = self.last.replace(Instant::now()).map(|t| t.elapsed().as_secs_f64().max(0.001));
+        // what these used until now is not of the next time
+        self.known.clear();
+        Snapshot { cpu: self.cpu().0, memory: self.memory(), disks: self.disks(seconds), nets: self.nets(seconds), ..Default::default() }
+    }
+
     /// With the seconds since the last time; `None` is the first.
     pub fn read_after(&mut self, seconds: Option<f64>, graphics: bool) -> Snapshot {
         let seconds = seconds.map(|s| s.max(0.001));

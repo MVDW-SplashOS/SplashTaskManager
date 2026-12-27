@@ -5,6 +5,7 @@ pub mod gui;
 pub mod performance;
 pub mod read;
 pub mod table;
+pub mod widget;
 
 pub use splash_ui as ui;
 
